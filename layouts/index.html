@@ -4,32 +4,6 @@
 {{ $total := len $paginator.Pages }}
 <div class="posts-list home-{{ $home }}">
 
-    {{ if and (eq $paginator.PageNumber 1) (or (eq .Site.BaseURL "https://doughatcher.com/") (eq .Site.BaseURL "https://doughatcher.com")) }}
-    <aside class="drawers-feature" aria-label="Featured software">
-        <a href="https://drawers.doughatcher.com/">
-            <img src="https://drawers.doughatcher.com/assets/drawers.png" width="66" height="66" alt="">
-            <span><strong>Drawers</strong>
-            Bring down Codex on Mac. Keep shortcuts and home controls close on iPhone, iPad, Apple Watch and Apple TV.
-            <b>Explore Drawers →</b></span>
-        </a>
-    </aside>
-    <style>
-        .drawers-feature { margin: 0 0 1.5rem; }
-        .drawers-feature a {
-            display: flex; align-items: flex-start; gap: clamp(14px, 3vw, 24px);
-            padding: clamp(20px, 4vw, 32px); border-radius: 14px;
-            background: linear-gradient(95deg, #0f1738 10%, #141933df 47%, #1a1c4050),
-                        #151b33 url("https://drawers.doughatcher.com/assets/lake.webp") center 69% / cover;
-            color: #eef1ff; text-decoration: none; font: 400 16px/1.45 system-ui, sans-serif;
-        }
-        .drawers-feature img { flex: none; width: clamp(44px, 10vw, 66px); height: auto; }
-        .drawers-feature span { max-width: 27em; text-wrap: pretty; }
-        .drawers-feature strong { display: block; color: white; font: 670 29px/1.17 system-ui, sans-serif; letter-spacing: -.045em; margin-bottom: 7px; }
-        .drawers-feature b { display: block; color: white; font-size: 15px; margin-top: 14px; }
-        .drawers-feature a:hover b { text-decoration: underline; text-underline-offset: 3px; }
-    </style>
-    {{ end }}
-
     {{/* Optional Blog featured block (1 hero + 3 cards) at the top of the
          homepage — same treatment as the Blog page. Toggle: home_blog_featured. */}}
     {{ if .Site.Params.home_blog_featured }}
